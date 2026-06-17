@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.18), transparent 20%),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.14), transparent 18%),
+    linear-gradient(135deg, #143d2c, #102b4e 55%, #35154c);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "🏀  ⚽  🏈  ⚾  🏐  🎾  🏓  👟";
+  position: fixed;
+  inset: 0;
+  font-size: 4rem;
+  line-height: 1.8;
+  letter-spacing: 2rem;
+  opacity: 0.08;
+  z-index: -1;
+  overflow: hidden;
+}
+
+main {
+  width: min(1200px, 94%);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #ffd36b;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 5rem);
+  margin: 0.4rem 0;
+}
+
+.subtitle {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: #e7e7e7;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.event-card,
+.form-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.24);
+}
+
+.event-card {
+  padding: 1.2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.emoji {
+  font-size: 3rem;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.card-content h2,
+.form-box h2 {
+  margin: 0;
+}
+
+.card-content p {
+  color: #eeeeee;
+  line-height: 1.5;
+}
+
+.sport-tag {
+  display: inline-block;
+  margin: 0.5rem 0;
+  padding: 0.3rem 0.8rem;
+  background: #ffd36b;
+  color: #1d1d1d !important;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.event-details {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.event-details p {
+  margin: 0.35rem 0;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.1rem;
+  background: #ffd36b;
+  color: #1d1d1d;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #ffbf2f;
+}
+
+.form-box {
+  padding: 1.4rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.empty-form {
+  text-align: center;
+  color: #eeeeee;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.close-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.form-note {
+  line-height: 1.5;
+  color: #eeeeee;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.submit-button {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+@media (max-width: 950px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-box {
+    position: static;
+  }
+}
+
+@media (max-width: 650px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card {
+    flex-direction: column;
+  }
+}
